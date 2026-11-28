@@ -18,7 +18,7 @@
     <meta name="theme-color" content="#ff0000">
 </head>
 <body>
-    <h1>Media manager</h1>
+    <h1>Content manager</h1>
 
     <div id="auth-state">
         <label for="token-input">GitHub Personal Access Token</label>
@@ -38,17 +38,17 @@
         <div id="status"></div>
 
         <fieldset>
-            <legend>Selected folder</legend>
-            <label><input type="radio" name="folder" class="visually-hidden" value="assets/media/Photo/cover art" checked onchange="loadFiles()">Photo / cover art</label>
-            <label><input type="radio" name="folder" class="visually-hidden" value="assets/media/Photo/photo" onchange="loadFiles()">Photo / photo</label>
-            <label><input type="radio" name="folder" class="visually-hidden" value="assets/media/Photo" onchange="loadFiles()">Photo / other</label>
-            <label><input type="radio" name="folder" class="visually-hidden" value="assets/media/audio/beats" onchange="loadFiles()">Audio / beats</label>
-            <label><input type="radio" name="folder" class="visually-hidden" value="assets/media/audio/instrumentals" onchange="loadFiles()">Audio / instrumentals</label>
-            <label><input type="radio" name="folder" class="visually-hidden" value="videos_json" onchange="loadFiles()">Video</label>
+            <legend>Selected what you want to manage</legend><br>
+            <label><input type="radio" name="folder" class="visually-hidden" value="assets/media/Photo/cover art" checked onchange="loadFiles()">Cover art (photo)</label>
+            <label><input type="radio" name="folder" class="visually-hidden" value="assets/media/Photo/photo" onchange="loadFiles()">Photography (photo)</label>
+            <label><input type="radio" name="folder" class="visually-hidden" value="assets/media/Photo" onchange="loadFiles()">Other (photo)</label>
+            <label><input type="radio" name="folder" class="visually-hidden" value="assets/media/audio/beats" onchange="loadFiles()">Beats (audio)</label>
+            <label><input type="radio" name="folder" class="visually-hidden" value="assets/media/audio/instrumentals" onchange="loadFiles()">Instrumentals (audio)</label>
+            <label><input type="radio" name="folder" class="visually-hidden" value="videos_json" onchange="loadFiles()">Videos</label>
         </fieldset>
 
         <section class="adding-file">
-            <label for="file">Add file to folder</label>
+            <label for="file">Add photo to this folder</label>
             <div class="upload-field">
                 <input type="file" id="file" accept="image/webp, audio/mp3">
                 <button id="upload-btn" onclick="uploadFile()" type="submit">Upload file</button>
@@ -58,12 +58,12 @@
         </section>
 
         <section class="file-section">
-            <span>Remove files from folder</span>
+            <span>Remove photos / audio from this folder</span>
             <ul id="file-list" class="file-list"></ul>
         </section>
 
         <section id="video-upload-section" class="video-control-section is-hidden">
-            <span>Upload new video</span>
+            <span>Upload new video / audio</span>
             <div class="upload-field">
                 <input type="text" id="video-folder-input" class="video-folder-input" placeholder="Folder">
                 <input type="file" id="cld-file-input" accept="video/mp4,video/webm,video/quicktime">
