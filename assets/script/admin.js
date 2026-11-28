@@ -17,6 +17,9 @@ const addingFileSection = document.querySelector('.adding-file');
 const fileSection = document.querySelector('.file-section');
 const videoSections = document.querySelectorAll('.video-control-section');
 
+const gistId = '42051d18cb5b93287ff0251ba7e66f4c';
+const gistEditorSection = document.getElementById('gist-editor-section');
+
 let currentVideosSha = null;
 
 // ==========================================
@@ -127,13 +130,22 @@ async function loadFiles() {
     if (selectedFolder === 'videos_json') {
         addingFileSection.classList.add('is-hidden');
         fileSection.classList.add('is-hidden');
+        gistEditorSection.classList.add('is-hidden');
         videoSections.forEach(sec => sec.classList.remove('is-hidden'));
         loadVideosJson();
+        return;
+    } else if (selectedFolder === 'gist_city') {
+        addingFileSection.classList.add('is-hidden');
+        fileSection.classList.add('is-hidden');
+        videoSections.forEach(sec => sec.classList.add('is-hidden'));
+        gistEditorSection.classList.remove('is-hidden');
+        loadGistCity();
         return;
     } else {
         addingFileSection.classList.remove('is-hidden');
         fileSection.classList.remove('is-hidden');
         videoSections.forEach(sec => sec.classList.add('is-hidden'));
+        gistEditorSection.classList.add('is-hidden');
     }
 
     fileListElement.innerHTML = '<li>Loading...</li>';
@@ -584,4 +596,84 @@ function showStatus(msg, type) {
     statusBox.innerText = msg;
     statusBox.className = type;
     statusBox.style.display = msg ? 'block' : 'none';
+}
+
+// ==========================================
+// GIST LOCATIE BEHEREN
+// ==========================================
+
+let gistFileName = '';
+
+async function loadGistCity() {
+    const { token } = getAuthCredentials();
+    const cityInput = document.getElementById('gist-city-input');
+    cityInput.value = '';
+    cityInput.placeholder = 'Loading...';
+    showStatus('', '');
+
+    try {
+        const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/vnd.github+json'
+            }
+        });
+
+        if (!res.ok) throw new Error('Could not load Gist.');
+
+        const data = await res.json();
+        gistFileName = Object.keys(data.files)[0];
+        const fileContent = JSON.parse(data.files[gistFileName].content);
+
+        cityInput.value = fileContent.city || '';
+        cityInput.placeholder = 'City (e.g. Amsterdam)';
+    } catch (err) {
+        showStatus(`Error loading Gist: ${err.message}`, 'error');
+    }
+}
+
+async function updateGistCity() {
+    const { token } = getAuthCredentials();
+    const cityInput = document.getElementById('gist-city-input');
+    const saveBtn = document.getElementById('save-gist-btn');
+    const newCity = cityInput.value.trim();
+
+    if (!newCity) {
+        showStatus('Please enter a city name.', 'error');
+        return;
+    }
+
+    saveBtn.disabled = true;
+    showStatus('Updating Gist...', '');
+
+    try {
+        const updatedContent = JSON.stringify({ city: newCity }, null, 2);
+
+        const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+            method: 'PATCH',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                files: {
+                    [gistFileName]: {
+                        content: updatedContent
+                    }
+                }
+            })
+        });
+
+        if (!res.ok) {
+            const errData = await res.json();
+            throw new Error(errData.message || 'Could not update Gist.');
+        }
+
+        showStatus(`Location updated to "${newCity}," change should be visible straight away (after hard reload).`, 'success');
+    } catch (err) {
+        showStatus(`Error updating Gist: ${err.message}`, 'error');
+    } finally {
+        saveBtn.disabled = false;
+    }
 }
