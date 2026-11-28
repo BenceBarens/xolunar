@@ -39,6 +39,7 @@
 
         <fieldset>
             <legend>Selected what you want to manage</legend><br>
+            <label><input type="radio" name="folder" class="visually-hidden" value="gist_city" onchange="loadFiles()">Location</label>
             <label><input type="radio" name="folder" class="visually-hidden" value="assets/media/Photo/cover art" checked onchange="loadFiles()">Cover art (photo)</label>
             <label><input type="radio" name="folder" class="visually-hidden" value="assets/media/Photo/photo" onchange="loadFiles()">Photography (photo)</label>
             <label><input type="radio" name="folder" class="visually-hidden" value="assets/media/Photo" onchange="loadFiles()">Other (photo)</label>
@@ -79,6 +80,16 @@
                 <ul id="video-file-list" class="file-list"></ul>
             </div>
         </section>
+
+        <section id="gist-editor-section" class="is-hidden">
+            <span>Update location</span>
+            <div class="upload-field">
+                <input type="text" id="gist-city-input" placeholder="City (e.g. Amsterdam)">
+                <button type="button" id="save-gist-btn" onclick="updateGistCity()">Save city</button>
+            </div>
+            <p>Any city or country written in correct English will have the current local time added automatically.</p>
+        </section>
+
     </div>
 
     <script src="../assets/script/admin.js"></script>
