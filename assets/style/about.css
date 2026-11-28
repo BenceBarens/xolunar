@@ -144,6 +144,26 @@ body {
     contain: layout;
     transition: all 100ms ease;
     pointer-events: none;
+    background: linear-gradient(120deg, #f0f0f0 25%, #f3e9e9 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.8s infinite;
+}
+
+@media (prefers-color-scheme: dark) {
+    .ring li{
+        background: linear-gradient(120deg, #2c2c2c 25%, #3b2e2e 50%, #2c2c2c 75%);
+        background-size: 200% 100%;
+        animation: loading 1.8s infinite;
+    }
+}
+
+ @keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
 }
 
 .ring li:hover{
